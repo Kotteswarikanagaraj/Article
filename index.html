@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Learn Java Programming</title>
+
+  <!-- Google Fonts: Syne (display) + Source Code Pro (code/mono accents) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Source+Code+Pro:wght@400;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <!-- Logo -->
+      <a href="#" class="nav-logo">
+        <span class="logo-bracket">{</span>
+        <span class="logo-text">Java<span class="logo-accent">Hub</span></span>
+        <span class="logo-bracket">}</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#articles" class="nav-link">Articles</a></li>
+        <li><a href="#tutorials" class="nav-link">Tutorials</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <!-- Search Bar (desktop) -->
+      <div class="nav-search">
+        <input type="text" id="searchInput" placeholder="Search articles…" autocomplete="off"/>
+        <button id="searchBtn" aria-label="Search"><i class="fas fa-search"></i></button>
+      </div>
+
+      <!-- Hamburger -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile Search -->
+    <div class="mobile-search" id="mobileSearch">
+      <input type="text" id="mobileSearchInput" placeholder="Search articles…" autocomplete="off"/>
+      <button id="mobileSearchBtn" aria-label="Search"><i class="fas fa-search"></i></button>
+    </div>
+  </nav>
+
+  <!-- Search Results Overlay -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-results" id="searchResults"></div>
+  </div>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="home">
+    <!-- Animated background grid -->
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+
+    <div class="hero-container">
+      <!-- Left: Text -->
+      <div class="hero-text">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          <span>Version 21 · LTS Release</span>
+        </div>
+        <h1 class="hero-title">
+          Learn <span class="accent">Java</span><br/>
+          Programming
+        </h1>
+        <p class="hero-subtitle">
+          Master the world's most popular programming language — from fundamentals to advanced patterns. Built for students, loved by professionals.
+        </p>
+        <div class="hero-cta">
+          <a href="#articles" class="btn btn-primary">
+            <i class="fas fa-book-open"></i> Read Articles
+          </a>
+          <a href="#tutorials" class="btn btn-ghost">
+            <i class="fas fa-play"></i> Start Learning
+          </a>
+        </div>
+        <!-- Stats row -->
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-num">50+</span><span class="stat-label">Articles</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span class="stat-num">12K+</span><span class="stat-label">Students</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Free</span></div>
+        </div>
+      </div>
+
+      <!-- Right: Java Logo Visual -->
+      <div class="hero-visual">
+        <div class="code-window">
+          <div class="code-titlebar">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="code-filename">Main.java</span>
+          </div>
+          <pre class="code-content"><code><span class="kw">public class</span> <span class="cn">Main</span> {
+  <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+
+    <span class="cm">// Welcome to JavaHub!</span>
+    String message = <span class="str">"Hello, Java World!"</span>;
+    System.out.<span class="fn">println</span>(message);
+
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; <span class="num">5</span>; i++) {
+      System.out.<span class="fn">println</span>(
+        <span class="str">"Learning Java: Step "</span> + i
+      );
+    }
+  }
+}</code></pre>
+          <div class="code-output">
+            <span class="output-label">▶ Output</span>
+            <span class="output-line">Hello, Java World!</span>
+            <span class="output-line typing">Learning Java: Step 0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="main-wrapper" id="articles">
+    <div class="content-grid">
+
+      <!-- ===== ARTICLES COLUMN ===== -->
+      <section class="articles-section">
+
+        <!-- Section Header -->
+        <div class="section-header">
+          <div class="section-label"><i class="fas fa-layer-group"></i> Featured Articles</div>
+          <h2 class="section-title">Core Java Topics</h2>
+          <p class="section-sub">Carefully curated content to guide your Java journey from basics to mastery.</p>
+        </div>
+
+        <!-- Article Cards Grid -->
+        <div class="cards-grid" id="cardsGrid">
+
+          <!-- Card 1 -->
+          <article class="article-card" data-topic="intro basics variables types">
+            <div class="card-accent" style="--accent:#f0a500"></div>
+            <div class="card-header">
+              <div class="card-icon" style="--icon-bg:#f0a50020;--icon-color:#f0a500">
+                <i class="fas fa-coffee"></i>
+              </div>
+              <div class="card-meta">
+                <span class="card-category">Beginner</span>
+                <span class="card-read-time"><i class="far fa-clock"></i> 8 min read</span>
+              </div>
+            </div>
+            <h3 class="card-title">Introduction to Java</h3>
+            <p class="card-desc">
+              Dive into Java's origins, architecture, and core syntax. Understand JVM, JDK, and JRE — and write your very first "Hello, World!" program with confidence.
+            </p>
+            <div class="card-tags">
+              <span class="tag">Variables</span>
+              <span class="tag">Data Types</span>
+              <span class="tag">Syntax</span>
+            </div>
+            <button class="btn-read" onclick="openArticle('Introduction to Java')">
+              Read Article <i class="fas fa-arrow-right"></i>
+            </button>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="article-card" data-topic="oop classes objects inheritance polymorphism">
+            <div class="card-accent" style="--accent:#e85d04"></div>
+            <div class="card-header">
+              <div class="card-icon" style="--icon-bg:#e85d0420;--icon-color:#e85d04">
+                <i class="fas fa-cubes"></i>
+              </div>
+              <div class="card-meta">
+                <span class="card-category">Intermediate</span>
+                <span class="card-read-time"><i class="far fa-clock"></i> 12 min read</span>
+              </div>
+            </div>
+            <h3 class="card-title">OOP Concepts</h3>
+            <p class="card-desc">
+              Master the four pillars of Object-Oriented Programming: Encapsulation, Inheritance, Polymorphism, and Abstraction — with real-world Java examples.
+            </p>
+            <div class="card-tags">
+              <span class="tag">Classes</span>
+              <span class="tag">Inheritance</span>
+              <span class="tag">Interfaces</span>
+            </div>
+            <button class="btn-read" onclick="openArticle('OOP Concepts')">
+              Read Article <i class="fas fa-arrow-right"></i>
+            </button>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="article-card" data-topic="exception handling try catch finally errors">
+            <div class="card-accent" style="--accent:#dc2f02"></div>
+            <div class="card-header">
+              <div class="card-icon" style="--icon-bg:#dc2f0220;--icon-color:#dc2f02">
+                <i class="fas fa-shield-halved"></i>
+              </div>
+              <div class="card-meta">
+                <span class="card-category">Intermediate</span>
+                <span class="card-read-time"><i class="far fa-clock"></i> 10 min read</span>
+              </div>
+            </div>
+            <h3 class="card-title">Exception Handling</h3>
+            <p class="card-desc">
+              Build robust, crash-proof applications. Learn try-catch-finally blocks, custom exceptions, and best practices for graceful error handling in Java.
+            </p>
+            <div class="card-tags">
+              <span class="tag">Try-Catch</span>
+              <span class="tag">Custom Exceptions</span>
+              <span class="tag">Finally</span>
+            </div>
+            <button class="btn-read" onclick="openArticle('Exception Handling')">
+              Read Article <i class="fas fa-arrow-right"></i>
+            </button>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="article-card" data-topic="collections framework list map set arraylist hashmap">
+            <div class="card-accent" style="--accent:#2ec4b6"></div>
+            <div class="card-header">
+              <div class="card-icon" style="--icon-bg:#2ec4b620;--icon-color:#2ec4b6">
+                <i class="fas fa-database"></i>
+              </div>
+              <div class="card-meta">
+                <span class="card-category">Intermediate</span>
+                <span class="card-read-time"><i class="far fa-clock"></i> 15 min read</span>
+              </div>
+            </div>
+            <h3 class="card-title">Collections Framework</h3>
+            <p class="card-desc">
+              Explore Java's powerful Collections API — ArrayList, LinkedList, HashMap, HashSet, and more. Learn when to use each structure for optimal performance.
+            </p>
+            <div class="card-tags">
+              <span class="tag">ArrayList</span>
+              <span class="tag">HashMap</span>
+              <span class="tag">Iterators</span>
+            </div>
+            <button class="btn-read" onclick="openArticle('Collections Framework')">
+              Read Article <i class="fas fa-arrow-right"></i>
+            </button>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="article-card" data-topic="multithreading threads concurrency parallel sync">
+            <div class="card-accent" style="--accent:#7b2d8b"></div>
+            <div class="card-header">
+              <div class="card-icon" style="--icon-bg:#7b2d8b20;--icon-color:#b47fd0">
+                <i class="fas fa-microchip"></i>
+              </div>
+              <div class="card-meta">
+                <span class="card-category">Advanced</span>
+                <span class="card-read-time"><i class="far fa-clock"></i> 18 min read</span>
+              </div>
+            </div>
+            <h3 class="card-title">Multithreading</h3>
+            <p class="card-desc">
+              Unlock the full power of modern CPUs. Understand thread lifecycle, synchronization, the Executor framework, and how to write safe concurrent Java code.
+            </p>
+            <div class="card-tags">
+              <span class="tag">Threads</span>
+              <span class="tag">Synchronization</span>
+              <span class="tag">Executors</span>
+            </div>
+            <button class="btn-read" onclick="openArticle('Multithreading')">
+              Read Article <i class="fas fa-arrow-right"></i>
+            </button>
+          </article>
+
+          <!-- Card 6 (Bonus) -->
+          <article class="article-card" data-topic="streams lambda functional java8 api">
+            <div class="card-accent" style="--accent:#06d6a0"></div>
+            <div class="card-header">
+              <div class="card-icon" style="--icon-bg:#06d6a020;--icon-color:#06d6a0">
+                <i class="fas fa-stream"></i>
+              </div>
+              <div class="card-meta">
+                <span class="card-category">Advanced</span>
+                <span class="card-read-time"><i class="far fa-clock"></i> 14 min read</span>
+              </div>
+            </div>
+            <h3 class="card-title">Streams & Lambda</h3>
+            <p class="card-desc">
+              Write cleaner, more expressive Java with functional programming. Master the Stream API, lambda expressions, method references, and Optional.
+            </p>
+            <div class="card-tags">
+              <span class="tag">Lambda</span>
+              <span class="tag">Stream API</span>
+              <span class="tag">Optional</span>
+            </div>
+            <button class="btn-read" onclick="openArticle('Streams & Lambda')">
+              Read Article <i class="fas fa-arrow-right"></i>
+            </button>
+          </article>
+
+        </div><!-- /cards-grid -->
+
+        <!-- No results message -->
+        <div class="no-results" id="noResults" style="display:none">
+          <i class="fas fa-search"></i>
+          <p>No articles found. Try a different search term.</p>
+        </div>
+
+      </section><!-- /articles-section -->
+
+      <!-- ===== SIDEBAR ===== -->
+      <aside class="sidebar" id="tutorials">
+
+        <!-- Latest Posts -->
+        <div class="sidebar-widget">
+          <div class="widget-title"><i class="fas fa-bolt"></i> Latest Posts</div>
+          <ul class="latest-posts">
+            <li class="post-item">
+              <div class="post-icon"><i class="fas fa-file-code"></i></div>
+              <div>
+                <a href="#" class="post-link">Java 21 Virtual Threads Guide</a>
+                <span class="post-date">May 2025</span>
+              </div>
+            </li>
+            <li class="post-item">
+              <div class="post-icon"><i class="fas fa-file-code"></i></div>
+              <div>
+                <a href="#" class="post-link">Spring Boot 3 REST APIs</a>
+                <span class="post-date">Apr 2025</span>
+              </div>
+            </li>
+            <li class="post-item">
+              <div class="post-icon"><i class="fas fa-file-code"></i></div>
+              <div>
+                <a href="#" class="post-link">Design Patterns in Java</a>
+                <span class="post-date">Apr 2025</span>
+              </div>
+            </li>
+            <li class="post-item">
+              <div class="post-icon"><i class="fas fa-file-code"></i></div>
+              <div>
+                <a href="#" class="post-link">Generics Deep Dive</a>
+                <span class="post-date">Mar 2025</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Categories -->
+        <div class="sidebar-widget">
+          <div class="widget-title"><i class="fas fa-folder-open"></i> Categories</div>
+          <ul class="categories-list">
+            <li><a href="#" class="category-link"><span>Core Java</span><span class="cat-count">14</span></a></li>
+            <li><a href="#" class="category-link"><span>OOP Design</span><span class="cat-count">8</span></a></li>
+            <li><a href="#" class="category-link"><span>Data Structures</span><span class="cat-count">11</span></a></li>
+            <li><a href="#" class="category-link"><span>Algorithms</span><span class="cat-count">9</span></a></li>
+            <li><a href="#" class="category-link"><span>Spring & Frameworks</span><span class="cat-count">7</span></a></li>
+            <li><a href="#" class="category-link"><span>Interview Prep</span><span class="cat-count">6</span></a></li>
+          </ul>
+        </div>
+
+        <!-- Popular Topics -->
+        <div class="sidebar-widget">
+          <div class="widget-title"><i class="fas fa-fire"></i> Popular Topics</div>
+          <div class="topic-tags">
+            <a href="#" class="topic-tag">JVM Internals</a>
+            <a href="#" class="topic-tag">Garbage Collection</a>
+            <a href="#" class="topic-tag">JDBC</a>
+            <a href="#" class="topic-tag">Annotations</a>
+            <a href="#" class="topic-tag">Generics</a>
+            <a href="#" class="topic-tag">Reflection</a>
+            <a href="#" class="topic-tag">File I/O</a>
+            <a href="#" class="topic-tag">Networking</a>
+            <a href="#" class="topic-tag">Enums</a>
+            <a href="#" class="topic-tag">Records</a>
+            <a href="#" class="topic-tag">Pattern Matching</a>
+            <a href="#" class="topic-tag">Sealed Classes</a>
+          </div>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="sidebar-widget newsletter-widget" id="about">
+          <div class="widget-title"><i class="fas fa-envelope"></i> Stay Updated</div>
+          <p class="newsletter-text">Get the latest Java articles and tutorials straight to your inbox.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="your@email.com" id="emailInput"/>
+            <button class="btn-subscribe" id="subscribeBtn">Subscribe</button>
+          </div>
+          <p class="subscribe-msg" id="subscribeMsg"></p>
+        </div>
+
+      </aside><!-- /sidebar -->
+
+    </div><!-- /content-grid -->
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer" id="contact">
+    <div class="footer-glow"></div>
+    <div class="footer-container">
+
+      <!-- Brand -->
+      <div class="footer-brand">
+        <a href="#" class="nav-logo footer-logo">
+          <span class="logo-bracket">{</span>
+          <span class="logo-text">Java<span class="logo-accent">Hub</span></span>
+          <span class="logo-bracket">}</span>
+        </a>
+        <p class="footer-tagline">Your go-to resource for mastering Java programming — one article at a time.</p>
+        <div class="social-icons">
+          <a href="#" class="social-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+          <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-icon" aria-label="Discord"><i class="fab fa-discord"></i></a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-col">
+        <h4 class="footer-col-title">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#articles">Articles</a></li>
+          <li><a href="#tutorials">Tutorials</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Topics -->
+      <div class="footer-col">
+        <h4 class="footer-col-title">Top Topics</h4>
+        <ul class="footer-links">
+          <li><a href="#">Introduction to Java</a></li>
+          <li><a href="#">OOP Concepts</a></li>
+          <li><a href="#">Exception Handling</a></li>
+          <li><a href="#">Collections Framework</a></li>
+          <li><a href="#">Multithreading</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="footer-col">
+        <h4 class="footer-col-title">Contact Us</h4>
+        <ul class="footer-links contact-list">
+          <li><i class="fas fa-envelope"></i> hello@javahub.dev</li>
+          <li><i class="fas fa-globe"></i> javahub.dev</li>
+          <li><i class="fas fa-map-marker-alt"></i> Open Source · Worldwide</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 <span class="accent">JavaHub</span>. Crafted with <i class="fas fa-heart"></i> for Java learners worldwide.</p>
+    </div>
+  </footer>
+
+  <!-- ========== ARTICLE MODAL ========== -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="articleModal">
+      <button class="modal-close" id="modalClose" aria-label="Close"><i class="fas fa-times"></i></button>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Scroll to Top -->
+  <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>

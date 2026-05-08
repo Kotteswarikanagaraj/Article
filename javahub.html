@@ -1,0 +1,2116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Learn Java Programming</title>
+
+  <!-- Google Fonts: Syne (display) + Source Code Pro (code/mono accents) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Source+Code+Pro:wght@400;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+/* ============================================================
+   style.css — JavaHub: Learn Java Programming
+   Dark tech-blog theme with amber/orange highlights
+   ============================================================ */
+
+/* ---------- CSS Variables ---------- */
+:root {
+  --bg-base:       #0d0e14;
+  --bg-card:       #13151f;
+  --bg-card-hover: #181b28;
+  --bg-nav:        rgba(13,14,20,0.92);
+  --bg-sidebar:    #13151f;
+
+  --accent:        #f0a500;
+  --accent-hot:    #ff6b00;
+  --accent-soft:   rgba(240,165,0,0.12);
+  --accent-glow:   rgba(240,165,0,0.25);
+
+  --text-primary:  #f0f0f5;
+  --text-secondary:#9a9db5;
+  --text-muted:    #555870;
+
+  --border:        rgba(255,255,255,0.07);
+  --border-accent: rgba(240,165,0,0.3);
+
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  20px;
+  --radius-xl:  28px;
+
+  --shadow-card: 0 4px 24px rgba(0,0,0,0.4);
+  --shadow-glow: 0 0 40px rgba(240,165,0,0.15);
+
+  --font-display: 'Syne', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+  --font-code:    'Source Code Pro', monospace;
+
+  --nav-h: 68px;
+  --transition: 0.25s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ---------- Reset & Base ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+button { cursor: pointer; font-family: var(--font-body); }
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: var(--bg-nav);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  transition: box-shadow var(--transition);
+}
+.navbar.scrolled {
+  box-shadow: 0 4px 32px rgba(0,0,0,0.5);
+}
+
+.nav-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  height: var(--nav-h);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+/* Logo */
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+  transition: opacity var(--transition);
+}
+.nav-logo:hover { opacity: 0.85; }
+.logo-bracket { color: var(--accent); font-size: 1.5rem; line-height: 1; }
+.logo-text { color: var(--text-primary); }
+.logo-accent { color: var(--accent); }
+
+/* Nav links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+.nav-link {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition), background var(--transition);
+}
+.nav-link:hover,
+.nav-link.active {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* Nav search */
+.nav-search {
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  overflow: hidden;
+  transition: border-color var(--transition);
+}
+.nav-search:focus-within { border-color: var(--accent); }
+.nav-search input {
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  padding: 8px 16px;
+  width: 180px;
+}
+.nav-search input::placeholder { color: var(--text-muted); }
+.nav-search button {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  padding: 8px 14px;
+  transition: color var(--transition);
+}
+.nav-search button:hover { color: var(--accent); }
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 6px;
+  margin-left: auto;
+}
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: transform var(--transition), opacity var(--transition);
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile search bar */
+.mobile-search {
+  display: none;
+  padding: 10px 24px 12px;
+  border-top: 1px solid var(--border);
+}
+.mobile-search input {
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  padding: 10px 20px;
+  outline: none;
+}
+.mobile-search input:focus { border-color: var(--accent); }
+.mobile-search button { display: none; }
+
+/* ============================================================
+   SEARCH OVERLAY
+   ============================================================ */
+.search-overlay {
+  display: none;
+  position: fixed;
+  top: var(--nav-h);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+  width: min(600px, 92vw);
+}
+.search-overlay.active { display: block; }
+.search-results {
+  background: var(--bg-card);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  animation: slideDown 0.2s ease;
+}
+@keyframes slideDown {
+  from { opacity:0; transform:translateY(-8px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.search-result-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background var(--transition);
+}
+.search-result-item:last-child { border-bottom: none; }
+.search-result-item:hover { background: var(--bg-card-hover); }
+.search-result-item i { color: var(--accent); font-size: 1rem; width: 20px; text-align: center; }
+.search-result-title { font-weight: 600; font-size: 0.9rem; }
+.search-result-desc { font-size: 0.8rem; color: var(--text-secondary); margin-top: 2px; }
+.search-no-result { padding: 20px; text-align: center; color: var(--text-secondary); font-size: 0.9rem; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-top: var(--nav-h);
+}
+
+/* Animated grid background */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(240,165,0,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(240,165,0,0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 40%, black 40%, transparent 100%);
+}
+
+.hero-glow {
+  position: absolute;
+  top: 20%;
+  right: 10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(240,165,0,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 80px 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 64px;
+}
+
+/* Hero text */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent-soft);
+  border: 1px solid var(--border-accent);
+  border-radius: 100px;
+  padding: 6px 16px;
+  font-family: var(--font-code);
+  font-size: 0.78rem;
+  color: var(--accent);
+  margin-bottom: 24px;
+  animation: fadeInUp 0.6s ease 0.1s both;
+}
+.badge-dot {
+  width: 7px; height: 7px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: pulse 2s ease infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity:1; transform:scale(1); }
+  50%      { opacity:0.5; transform:scale(0.8); }
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: 24px;
+  animation: fadeInUp 0.6s ease 0.2s both;
+}
+.hero-title .accent {
+  color: var(--accent);
+  position: relative;
+}
+
+.hero-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  max-width: 480px;
+  margin-bottom: 36px;
+  animation: fadeInUp 0.6s ease 0.3s both;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+  animation: fadeInUp 0.6s ease 0.4s both;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 100px;
+  border: none;
+  transition: all var(--transition);
+}
+.btn-primary {
+  background: var(--accent);
+  color: #0d0e14;
+  box-shadow: 0 4px 20px rgba(240,165,0,0.4);
+}
+.btn-primary:hover {
+  background: var(--accent-hot);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(240,165,0,0.5);
+}
+.btn-ghost {
+  background: rgba(255,255,255,0.06);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* Stats */
+.hero-stats {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  animation: fadeInUp 0.6s ease 0.5s both;
+}
+.stat { text-align: center; }
+.stat-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-family: var(--font-code);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.stat-divider {
+  width: 1px;
+  height: 40px;
+  background: var(--border);
+}
+
+/* Code window */
+.hero-visual {
+  animation: fadeInRight 0.8s ease 0.3s both;
+}
+.code-window {
+  background: #0a0b10;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.04) inset;
+}
+.code-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.03);
+  border-bottom: 1px solid var(--border);
+}
+.dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+}
+.dot.red    { background: #ff5f57; }
+.dot.yellow { background: #febc2e; }
+.dot.green  { background: #28c840; }
+.code-filename {
+  margin-left: 8px;
+  font-family: var(--font-code);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.code-content {
+  padding: 24px;
+  font-family: var(--font-code);
+  font-size: 0.82rem;
+  line-height: 1.75;
+  overflow-x: auto;
+}
+.code-content code { display: block; }
+/* syntax colours */
+.kw  { color: #ff79c6; }
+.cn  { color: #8be9fd; }
+.fn  { color: #50fa7b; }
+.str { color: #f1fa8c; }
+.num { color: #bd93f9; }
+.cm  { color: #6272a4; font-style: italic; }
+
+.code-output {
+  padding: 12px 24px;
+  background: rgba(0,0,0,0.3);
+  border-top: 1px solid var(--border);
+  font-family: var(--font-code);
+  font-size: 0.78rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.output-label {
+  color: var(--accent);
+  font-size: 0.72rem;
+  margin-bottom: 4px;
+}
+.output-line {
+  color: #a8ff78;
+}
+.typing {
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid var(--accent);
+  animation: typing 2s steps(24,end) 1.5s both, blink 0.75s step-end infinite 1.5s;
+}
+@keyframes typing  { from{width:0} to{width:100%} }
+@keyframes blink   { 50%{border-color:transparent} }
+
+/* fadeIn animations */
+@keyframes fadeInUp    { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:none} }
+@keyframes fadeInRight { from{opacity:0;transform:translateX(40px)} to{opacity:1;transform:none} }
+
+/* ============================================================
+   MAIN WRAPPER & GRID
+   ============================================================ */
+.main-wrapper {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 80px 24px;
+}
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 48px;
+  align-items: start;
+}
+
+/* ============================================================
+   SECTION HEADER
+   ============================================================ */
+.section-header { margin-bottom: 40px; }
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-code);
+  font-size: 0.78rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+.section-sub {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  max-width: 520px;
+}
+
+/* ============================================================
+   ARTICLE CARDS
+   ============================================================ */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.article-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition), background var(--transition);
+}
+.article-card:hover {
+  transform: translateY(-6px);
+  background: var(--bg-card-hover);
+  box-shadow: var(--shadow-card), 0 0 0 1px rgba(240,165,0,0.15);
+  border-color: rgba(240,165,0,0.2);
+}
+
+/* Top accent line */
+.card-accent {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+.article-card:hover .card-accent { transform: scaleX(1); }
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.card-icon {
+  width: 44px; height: 44px;
+  border-radius: var(--radius-sm);
+  background: var(--icon-bg);
+  color: var(--icon-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.card-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.card-category {
+  font-family: var(--font-code);
+  font-size: 0.7rem;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--border-accent);
+  padding: 2px 10px;
+  border-radius: 100px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.card-read-time {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.card-desc {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  flex: 1;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tag {
+  font-family: var(--font-code);
+  font-size: 0.7rem;
+  background: rgba(255,255,255,0.05);
+  color: var(--text-muted);
+  padding: 3px 10px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+}
+
+.btn-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 100px;
+  transition: all var(--transition);
+  align-self: flex-start;
+  margin-top: 4px;
+}
+.btn-read:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0d0e14;
+}
+.btn-read i {
+  font-size: 0.7rem;
+  transition: transform var(--transition);
+}
+.btn-read:hover i { transform: translateX(4px); }
+
+/* No results */
+.no-results {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-secondary);
+  grid-column: 1/-1;
+}
+.no-results i {
+  font-size: 2.5rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+.sidebar {
+  position: sticky;
+  top: calc(var(--nav-h) + 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.sidebar-widget {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+}
+
+.widget-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-primary);
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.widget-title i { color: var(--accent); }
+
+/* Latest posts */
+.latest-posts { display: flex; flex-direction: column; gap: 14px; }
+.post-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.post-icon {
+  width: 34px; height: 34px;
+  background: var(--accent-soft);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-size: 0.8rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.post-link {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  transition: color var(--transition);
+}
+.post-link:hover { color: var(--accent); }
+.post-date {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-family: var(--font-code);
+  margin-top: 3px;
+}
+
+/* Categories */
+.categories-list { display: flex; flex-direction: column; gap: 4px; }
+.category-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  transition: all var(--transition);
+}
+.category-link:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.cat-count {
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  background: rgba(255,255,255,0.06);
+  padding: 2px 8px;
+  border-radius: 100px;
+  color: var(--text-muted);
+}
+
+/* Topic tags */
+.topic-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.topic-tag {
+  font-size: 0.78rem;
+  font-family: var(--font-code);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  padding: 5px 12px;
+  border-radius: 100px;
+  transition: all var(--transition);
+}
+.topic-tag:hover {
+  background: var(--accent-soft);
+  border-color: var(--border-accent);
+  color: var(--accent);
+}
+
+/* Newsletter */
+.newsletter-widget {
+  background: linear-gradient(135deg, #13151f 0%, #1a1624 100%);
+  border-color: rgba(240,165,0,0.15);
+}
+.newsletter-text {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+.newsletter-form { display: flex; flex-direction: column; gap: 8px; }
+.newsletter-form input {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  padding: 10px 14px;
+  outline: none;
+  transition: border-color var(--transition);
+}
+.newsletter-form input:focus { border-color: var(--accent); }
+.btn-subscribe {
+  background: var(--accent);
+  border: none;
+  border-radius: var(--radius-sm);
+  color: #0d0e14;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 10px;
+  transition: all var(--transition);
+}
+.btn-subscribe:hover {
+  background: var(--accent-hot);
+  transform: translateY(-1px);
+}
+.subscribe-msg {
+  font-size: 0.78rem;
+  margin-top: 6px;
+  min-height: 18px;
+}
+.subscribe-msg.success { color: #06d6a0; }
+.subscribe-msg.error   { color: #ff6b6b; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+  position: relative;
+  background: #080910;
+  border-top: 1px solid var(--border);
+  overflow: hidden;
+}
+.footer-glow {
+  position: absolute;
+  bottom: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 300px;
+  background: radial-gradient(ellipse, rgba(240,165,0,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.footer-container {
+  position: relative;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 64px 24px 40px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+}
+.footer-logo { font-size: 1.2rem; margin-bottom: 14px; }
+.footer-tagline {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 280px;
+  margin-bottom: 24px;
+}
+.social-icons { display: flex; gap: 10px; }
+.social-icon {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  transition: all var(--transition);
+}
+.social-icon:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0d0e14;
+  transform: translateY(-3px);
+}
+.footer-col-title {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+.footer-links { display: flex; flex-direction: column; gap: 10px; }
+.footer-links li a, .contact-list li {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  transition: color var(--transition);
+}
+.footer-links li a:hover { color: var(--accent); }
+.contact-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.contact-list li i { color: var(--accent); width: 14px; }
+
+.footer-bottom {
+  position: relative;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 20px 24px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+.footer-bottom .accent { color: var(--accent); }
+.footer-bottom i { color: #e25555; margin: 0 3px; }
+
+/* ============================================================
+   ARTICLE MODAL
+   ============================================================ */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(6px);
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.modal-overlay.active { display: flex; }
+.modal {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  max-width: 700px;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative;
+  animation: modalIn 0.3s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+@keyframes modalIn {
+  from { opacity:0; transform:scale(0.9) translateY(20px); }
+  to   { opacity:1; transform:scale(1) translateY(0); }
+}
+.modal-close {
+  position: absolute;
+  top: 20px; right: 20px;
+  width: 36px; height: 36px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  z-index: 1;
+}
+.modal-close:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0d0e14;
+}
+.modal-content { padding: 40px; }
+.modal-content h2 {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+}
+.modal-content .modal-accent {
+  color: var(--accent);
+  font-family: var(--font-code);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 24px;
+  display: block;
+}
+.modal-content p {
+  color: var(--text-secondary);
+  line-height: 1.75;
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+}
+.modal-content ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.modal-content ul li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+.modal-content ul li::before {
+  content: '▸';
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ============================================================
+   SCROLL TO TOP
+   ============================================================ */
+.scroll-top {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 900;
+  width: 44px; height: 44px;
+  background: var(--accent);
+  border: none;
+  border-radius: 50%;
+  color: #0d0e14;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(240,165,0,0.4);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: all var(--transition);
+}
+.scroll-top.visible {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateY(0);
+}
+.scroll-top:hover {
+  background: var(--accent-hot);
+  transform: translateY(-3px);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    padding-top: 60px;
+  }
+  .hero-visual { max-width: 560px; margin: 0 auto; width: 100%; }
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+  .footer-brand { grid-column: 1 / -1; }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: var(--nav-h);
+    left: 0; right: 0;
+    background: var(--bg-nav);
+    backdrop-filter: blur(16px);
+    flex-direction: column;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+    gap: 4px;
+  }
+  .nav-links.open { display: flex; }
+  .nav-link { padding: 10px 14px; }
+
+  .nav-search { display: none; }
+  .hamburger { display: flex; }
+
+  .mobile-search { display: flex; }
+
+  .hero-cta { flex-direction: column; align-items: flex-start; }
+  .hero-stats { gap: 16px; }
+  .stat-num { font-size: 1.3rem; }
+
+  .cards-grid { grid-template-columns: 1fr; }
+
+  .sidebar { grid-template-columns: 1fr; }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .modal-content { padding: 28px 24px; }
+  .modal-content h2 { font-size: 1.4rem; }
+}
+
+@media (max-width: 480px) {
+  .hero-title { font-size: 2.2rem; }
+  .main-wrapper { padding: 48px 16px; }
+  .code-content { font-size: 0.74rem; padding: 16px; }
+}
+
+</style>
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <!-- Logo -->
+      <a href="#" class="nav-logo">
+        <span class="logo-bracket">{</span>
+        <span class="logo-text">Java<span class="logo-accent">Hub</span></span>
+        <span class="logo-bracket">}</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#articles" class="nav-link">Articles</a></li>
+        <li><a href="#tutorials" class="nav-link">Tutorials</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <!-- Search Bar (desktop) -->
+      <div class="nav-search">
+        <input type="text" id="searchInput" placeholder="Search articles…" autocomplete="off"/>
+        <button id="searchBtn" aria-label="Search"><i class="fas fa-search"></i></button>
+      </div>
+
+      <!-- Hamburger -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile Search -->
+    <div class="mobile-search" id="mobileSearch">
+      <input type="text" id="mobileSearchInput" placeholder="Search articles…" autocomplete="off"/>
+      <button id="mobileSearchBtn" aria-label="Search"><i class="fas fa-search"></i></button>
+    </div>
+  </nav>
+
+  <!-- Search Results Overlay -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-results" id="searchResults"></div>
+  </div>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="home">
+    <!-- Animated background grid -->
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+
+    <div class="hero-container">
+      <!-- Left: Text -->
+      <div class="hero-text">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          <span>Version 21 · LTS Release</span>
+        </div>
+        <h1 class="hero-title">
+          Learn <span class="accent">Java</span><br/>
+          Programming
+        </h1>
+        <p class="hero-subtitle">
+          Master the world's most popular programming language — from fundamentals to advanced patterns. Built for students, loved by professionals.
+        </p>
+        <div class="hero-cta">
+          <a href="#articles" class="btn btn-primary">
+            <i class="fas fa-book-open"></i> Read Articles
+          </a>
+          <a href="#tutorials" class="btn btn-ghost">
+            <i class="fas fa-play"></i> Start Learning
+          </a>
+        </div>
+        <!-- Stats row -->
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-num">50+</span><span class="stat-label">Articles</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span class="stat-num">12K+</span><span class="stat-label">Students</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Free</span></div>
+        </div>
+      </div>
+
+      <!-- Right: Java Logo Visual -->
+      <div class="hero-visual">
+        <div class="code-window">
+          <div class="code-titlebar">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="code-filename">Main.java</span>
+          </div>
+          <pre class="code-content"><code><span class="kw">public class</span> <span class="cn">Main</span> {
+  <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+
+    <span class="cm">// Welcome to JavaHub!</span>
+    String message = <span class="str">"Hello, Java World!"</span>;
+    System.out.<span class="fn">println</span>(message);
+
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; <span class="num">5</span>; i++) {
+      System.out.<span class="fn">println</span>(
+        <span class="str">"Learning Java: Step "</span> + i
+      );
+    }
+  }
+}</code></pre>
+          <div class="code-output">
+            <span class="output-label">▶ Output</span>
+            <span class="output-line">Hello, Java World!</span>
+            <span class="output-line typing">Learning Java: Step 0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="main-wrapper" id="articles">
+    <div class="content-grid">
+
+      <!-- ===== ARTICLES COLUMN ===== -->
+      <section class="articles-section">
+
+        <!-- Section Header -->
+        <div class="section-header">
+          <div class="section-label"><i class="fas fa-layer-group"></i> Featured Articles</div>
+          <h2 class="section-title">Core Java Topics</h2>
+          <p class="section-sub">Carefully curated content to guide your Java journey from basics to mastery.</p>
+        </div>
+
+        <!-- Article Cards Grid -->
+        <div class="cards-grid" id="cardsGrid">
+
+          <!-- Card 1 -->
+          <article class="article-card" data-topic="intro basics variables types">
+            <div class="card-accent" style="--accent:#f0a500"></div>
+            <div class="card-header">
+              <div class="card-icon" style="--icon-bg:#f0a50020;--icon-color:#f0a500">
+                <i class="fas fa-coffee"></i>
+              </div>
+              <div class="card-meta">
+                <span class="card-category">Beginner</span>
+                <span class="card-read-time"><i class="far fa-clock"></i> 8 min read</span>
+              </div>
+            </div>
+            <h3 class="card-title">Introduction to Java</h3>
+            <p class="card-desc">
+              Dive into Java's origins, architecture, and core syntax. Understand JVM, JDK, and JRE — and write your very first "Hello, World!" program with confidence.
+            </p>
+            <div class="card-tags">
+              <span class="tag">Variables</span>
+              <span class="tag">Data Types</span>
+              <span class="tag">Syntax</span>
+            </div>
+            <button class="btn-read" onclick="openArticle('Introduction to Java')">
+              Read Article <i class="fas fa-arrow-right"></i>
+            </button>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="article-card" data-topic="oop classes objects inheritance polymorphism">
+            <div class="card-accent" style="--accent:#e85d04"></div>
+            <div class="card-header">
+              <div class="card-icon" style="--icon-bg:#e85d0420;--icon-color:#e85d04">
+                <i class="fas fa-cubes"></i>
+              </div>
+              <div class="card-meta">
+                <span class="card-category">Intermediate</span>
+                <span class="card-read-time"><i class="far fa-clock"></i> 12 min read</span>
+              </div>
+            </div>
+            <h3 class="card-title">OOP Concepts</h3>
+            <p class="card-desc">
+              Master the four pillars of Object-Oriented Programming: Encapsulation, Inheritance, Polymorphism, and Abstraction — with real-world Java examples.
+            </p>
+            <div class="card-tags">
+              <span class="tag">Classes</span>
+              <span class="tag">Inheritance</span>
+              <span class="tag">Interfaces</span>
+            </div>
+            <button class="btn-read" onclick="openArticle('OOP Concepts')">
+              Read Article <i class="fas fa-arrow-right"></i>
+            </button>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="article-card" data-topic="exception handling try catch finally errors">
+            <div class="card-accent" style="--accent:#dc2f02"></div>
+            <div class="card-header">
+              <div class="card-icon" style="--icon-bg:#dc2f0220;--icon-color:#dc2f02">
+                <i class="fas fa-shield-halved"></i>
+              </div>
+              <div class="card-meta">
+                <span class="card-category">Intermediate</span>
+                <span class="card-read-time"><i class="far fa-clock"></i> 10 min read</span>
+              </div>
+            </div>
+            <h3 class="card-title">Exception Handling</h3>
+            <p class="card-desc">
+              Build robust, crash-proof applications. Learn try-catch-finally blocks, custom exceptions, and best practices for graceful error handling in Java.
+            </p>
+            <div class="card-tags">
+              <span class="tag">Try-Catch</span>
+              <span class="tag">Custom Exceptions</span>
+              <span class="tag">Finally</span>
+            </div>
+            <button class="btn-read" onclick="openArticle('Exception Handling')">
+              Read Article <i class="fas fa-arrow-right"></i>
+            </button>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="article-card" data-topic="collections framework list map set arraylist hashmap">
+            <div class="card-accent" style="--accent:#2ec4b6"></div>
+            <div class="card-header">
+              <div class="card-icon" style="--icon-bg:#2ec4b620;--icon-color:#2ec4b6">
+                <i class="fas fa-database"></i>
+              </div>
+              <div class="card-meta">
+                <span class="card-category">Intermediate</span>
+                <span class="card-read-time"><i class="far fa-clock"></i> 15 min read</span>
+              </div>
+            </div>
+            <h3 class="card-title">Collections Framework</h3>
+            <p class="card-desc">
+              Explore Java's powerful Collections API — ArrayList, LinkedList, HashMap, HashSet, and more. Learn when to use each structure for optimal performance.
+            </p>
+            <div class="card-tags">
+              <span class="tag">ArrayList</span>
+              <span class="tag">HashMap</span>
+              <span class="tag">Iterators</span>
+            </div>
+            <button class="btn-read" onclick="openArticle('Collections Framework')">
+              Read Article <i class="fas fa-arrow-right"></i>
+            </button>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="article-card" data-topic="multithreading threads concurrency parallel sync">
+            <div class="card-accent" style="--accent:#7b2d8b"></div>
+            <div class="card-header">
+              <div class="card-icon" style="--icon-bg:#7b2d8b20;--icon-color:#b47fd0">
+                <i class="fas fa-microchip"></i>
+              </div>
+              <div class="card-meta">
+                <span class="card-category">Advanced</span>
+                <span class="card-read-time"><i class="far fa-clock"></i> 18 min read</span>
+              </div>
+            </div>
+            <h3 class="card-title">Multithreading</h3>
+            <p class="card-desc">
+              Unlock the full power of modern CPUs. Understand thread lifecycle, synchronization, the Executor framework, and how to write safe concurrent Java code.
+            </p>
+            <div class="card-tags">
+              <span class="tag">Threads</span>
+              <span class="tag">Synchronization</span>
+              <span class="tag">Executors</span>
+            </div>
+            <button class="btn-read" onclick="openArticle('Multithreading')">
+              Read Article <i class="fas fa-arrow-right"></i>
+            </button>
+          </article>
+
+          <!-- Card 6 (Bonus) -->
+          <article class="article-card" data-topic="streams lambda functional java8 api">
+            <div class="card-accent" style="--accent:#06d6a0"></div>
+            <div class="card-header">
+              <div class="card-icon" style="--icon-bg:#06d6a020;--icon-color:#06d6a0">
+                <i class="fas fa-stream"></i>
+              </div>
+              <div class="card-meta">
+                <span class="card-category">Advanced</span>
+                <span class="card-read-time"><i class="far fa-clock"></i> 14 min read</span>
+              </div>
+            </div>
+            <h3 class="card-title">Streams & Lambda</h3>
+            <p class="card-desc">
+              Write cleaner, more expressive Java with functional programming. Master the Stream API, lambda expressions, method references, and Optional.
+            </p>
+            <div class="card-tags">
+              <span class="tag">Lambda</span>
+              <span class="tag">Stream API</span>
+              <span class="tag">Optional</span>
+            </div>
+            <button class="btn-read" onclick="openArticle('Streams & Lambda')">
+              Read Article <i class="fas fa-arrow-right"></i>
+            </button>
+          </article>
+
+        </div><!-- /cards-grid -->
+
+        <!-- No results message -->
+        <div class="no-results" id="noResults" style="display:none">
+          <i class="fas fa-search"></i>
+          <p>No articles found. Try a different search term.</p>
+        </div>
+
+      </section><!-- /articles-section -->
+
+      <!-- ===== SIDEBAR ===== -->
+      <aside class="sidebar" id="tutorials">
+
+        <!-- Latest Posts -->
+        <div class="sidebar-widget">
+          <div class="widget-title"><i class="fas fa-bolt"></i> Latest Posts</div>
+          <ul class="latest-posts">
+            <li class="post-item">
+              <div class="post-icon"><i class="fas fa-file-code"></i></div>
+              <div>
+                <a href="#" class="post-link">Java 21 Virtual Threads Guide</a>
+                <span class="post-date">May 2025</span>
+              </div>
+            </li>
+            <li class="post-item">
+              <div class="post-icon"><i class="fas fa-file-code"></i></div>
+              <div>
+                <a href="#" class="post-link">Spring Boot 3 REST APIs</a>
+                <span class="post-date">Apr 2025</span>
+              </div>
+            </li>
+            <li class="post-item">
+              <div class="post-icon"><i class="fas fa-file-code"></i></div>
+              <div>
+                <a href="#" class="post-link">Design Patterns in Java</a>
+                <span class="post-date">Apr 2025</span>
+              </div>
+            </li>
+            <li class="post-item">
+              <div class="post-icon"><i class="fas fa-file-code"></i></div>
+              <div>
+                <a href="#" class="post-link">Generics Deep Dive</a>
+                <span class="post-date">Mar 2025</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Categories -->
+        <div class="sidebar-widget">
+          <div class="widget-title"><i class="fas fa-folder-open"></i> Categories</div>
+          <ul class="categories-list">
+            <li><a href="#" class="category-link"><span>Core Java</span><span class="cat-count">14</span></a></li>
+            <li><a href="#" class="category-link"><span>OOP Design</span><span class="cat-count">8</span></a></li>
+            <li><a href="#" class="category-link"><span>Data Structures</span><span class="cat-count">11</span></a></li>
+            <li><a href="#" class="category-link"><span>Algorithms</span><span class="cat-count">9</span></a></li>
+            <li><a href="#" class="category-link"><span>Spring & Frameworks</span><span class="cat-count">7</span></a></li>
+            <li><a href="#" class="category-link"><span>Interview Prep</span><span class="cat-count">6</span></a></li>
+          </ul>
+        </div>
+
+        <!-- Popular Topics -->
+        <div class="sidebar-widget">
+          <div class="widget-title"><i class="fas fa-fire"></i> Popular Topics</div>
+          <div class="topic-tags">
+            <a href="#" class="topic-tag">JVM Internals</a>
+            <a href="#" class="topic-tag">Garbage Collection</a>
+            <a href="#" class="topic-tag">JDBC</a>
+            <a href="#" class="topic-tag">Annotations</a>
+            <a href="#" class="topic-tag">Generics</a>
+            <a href="#" class="topic-tag">Reflection</a>
+            <a href="#" class="topic-tag">File I/O</a>
+            <a href="#" class="topic-tag">Networking</a>
+            <a href="#" class="topic-tag">Enums</a>
+            <a href="#" class="topic-tag">Records</a>
+            <a href="#" class="topic-tag">Pattern Matching</a>
+            <a href="#" class="topic-tag">Sealed Classes</a>
+          </div>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="sidebar-widget newsletter-widget" id="about">
+          <div class="widget-title"><i class="fas fa-envelope"></i> Stay Updated</div>
+          <p class="newsletter-text">Get the latest Java articles and tutorials straight to your inbox.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="your@email.com" id="emailInput"/>
+            <button class="btn-subscribe" id="subscribeBtn">Subscribe</button>
+          </div>
+          <p class="subscribe-msg" id="subscribeMsg"></p>
+        </div>
+
+      </aside><!-- /sidebar -->
+
+    </div><!-- /content-grid -->
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer" id="contact">
+    <div class="footer-glow"></div>
+    <div class="footer-container">
+
+      <!-- Brand -->
+      <div class="footer-brand">
+        <a href="#" class="nav-logo footer-logo">
+          <span class="logo-bracket">{</span>
+          <span class="logo-text">Java<span class="logo-accent">Hub</span></span>
+          <span class="logo-bracket">}</span>
+        </a>
+        <p class="footer-tagline">Your go-to resource for mastering Java programming — one article at a time.</p>
+        <div class="social-icons">
+          <a href="#" class="social-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+          <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-icon" aria-label="Discord"><i class="fab fa-discord"></i></a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-col">
+        <h4 class="footer-col-title">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#articles">Articles</a></li>
+          <li><a href="#tutorials">Tutorials</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Topics -->
+      <div class="footer-col">
+        <h4 class="footer-col-title">Top Topics</h4>
+        <ul class="footer-links">
+          <li><a href="#">Introduction to Java</a></li>
+          <li><a href="#">OOP Concepts</a></li>
+          <li><a href="#">Exception Handling</a></li>
+          <li><a href="#">Collections Framework</a></li>
+          <li><a href="#">Multithreading</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="footer-col">
+        <h4 class="footer-col-title">Contact Us</h4>
+        <ul class="footer-links contact-list">
+          <li><i class="fas fa-envelope"></i> hello@javahub.dev</li>
+          <li><i class="fas fa-globe"></i> javahub.dev</li>
+          <li><i class="fas fa-map-marker-alt"></i> Open Source · Worldwide</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 <span class="accent">JavaHub</span>. Crafted with <i class="fas fa-heart"></i> for Java learners worldwide.</p>
+    </div>
+  </footer>
+
+  <!-- ========== ARTICLE MODAL ========== -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="articleModal">
+      <button class="modal-close" id="modalClose" aria-label="Close"><i class="fas fa-times"></i></button>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Scroll to Top -->
+  <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <script>
+/* ============================================================
+   script.js — JavaHub: Learn Java Programming
+   Handles: search, smooth scroll, navbar, modal, animations
+   ============================================================ */
+
+// ============================================================
+// DATA — Article content used for search & modal
+// ============================================================
+const articles = [
+  {
+    id: 1,
+    title: "Introduction to Java",
+    category: "Beginner",
+    keywords: ["intro", "basics", "variables", "types", "hello world", "jvm", "jdk", "syntax"],
+    desc: "Dive into Java's origins, architecture, and core syntax.",
+    content: {
+      subtitle: "Start Your Java Journey",
+      paragraphs: [
+        "Java is a high-level, class-based, object-oriented programming language designed to have as few implementation dependencies as possible. It was created by James Gosling at Sun Microsystems and released in 1995.",
+        "Understanding the Java ecosystem is the first step: the JDK (Java Development Kit) includes tools for developing Java programs, the JRE (Java Runtime Environment) runs them, and the JVM (Java Virtual Machine) is the engine that executes Java bytecode on any platform.",
+        "Your first Java program will typically look like this — a class with a main method that prints text to the console. From there, you'll learn about primitive types, variables, operators, and control flow."
+      ],
+      highlights: [
+        "Write Once, Run Anywhere — the JVM promise",
+        "Strongly typed — catch errors at compile time",
+        "Eight primitive types: byte, short, int, long, float, double, char, boolean",
+        "Control flow: if-else, switch, for, while, do-while",
+        "Arrays and basic I/O with System.out.println"
+      ]
+    }
+  },
+  {
+    id: 2,
+    title: "OOP Concepts",
+    category: "Intermediate",
+    keywords: ["oop", "classes", "objects", "inheritance", "polymorphism", "encapsulation", "abstraction", "interface"],
+    desc: "Master the four pillars of Object-Oriented Programming in Java.",
+    content: {
+      subtitle: "The Four Pillars of OOP",
+      paragraphs: [
+        "Object-Oriented Programming (OOP) is a paradigm that organises software design around data, or objects, rather than functions and logic. Java is built from the ground up as an OOP language.",
+        "Encapsulation bundles data and methods into a class, hiding internal state. Inheritance allows a class to extend another, reusing and specialising behaviour. Polymorphism lets objects of different classes be treated as instances of a common supertype. Abstraction hides complex details behind clean interfaces.",
+        "Mastering OOP in Java means understanding how to model real-world concepts as classes, design clean inheritance hierarchies, and use interfaces and abstract classes effectively to write flexible, maintainable code."
+      ],
+      highlights: [
+        "Encapsulation: private fields + public getters/setters",
+        "Inheritance: extends keyword, method overriding",
+        "Polymorphism: method overloading & runtime dispatch",
+        "Abstraction: abstract classes and interfaces",
+        "The SOLID principles for clean OOP design"
+      ]
+    }
+  },
+  {
+    id: 3,
+    title: "Exception Handling",
+    category: "Intermediate",
+    keywords: ["exception", "handling", "try", "catch", "finally", "errors", "throws", "custom"],
+    desc: "Build robust, crash-proof applications with proper error handling.",
+    content: {
+      subtitle: "Writing Resilient Java Code",
+      paragraphs: [
+        "Exceptions are runtime events that disrupt normal program flow. Java has a rich exception hierarchy rooted at Throwable, split into Error (system problems) and Exception (recoverable issues).",
+        "The try-catch-finally block is the backbone of exception handling. Code that may throw goes in try, handler code in catch, and cleanup code (like closing files) in finally — which runs whether or not an exception occurred.",
+        "Checked exceptions must be declared or handled at compile time; unchecked exceptions (RuntimeException subclasses) do not. Creating custom exceptions by extending Exception allows you to model domain-specific error states clearly."
+      ],
+      highlights: [
+        "try-catch-finally — the basic structure",
+        "Checked vs Unchecked exceptions",
+        "Multi-catch blocks: catch (IOException | SQLException e)",
+        "try-with-resources for automatic cleanup",
+        "Creating custom exception classes"
+      ]
+    }
+  },
+  {
+    id: 4,
+    title: "Collections Framework",
+    category: "Intermediate",
+    keywords: ["collections", "list", "map", "set", "arraylist", "hashmap", "hashset", "iterator", "framework"],
+    desc: "Explore Java's powerful Collections API — ArrayList, HashMap, and more.",
+    content: {
+      subtitle: "Organise Data Like a Pro",
+      paragraphs: [
+        "The Java Collections Framework provides a unified architecture for storing and manipulating groups of objects. It includes interfaces (List, Set, Map, Queue), implementations, and algorithms.",
+        "ArrayList and LinkedList implement List for ordered, indexed access. HashSet and TreeSet implement Set for unique elements. HashMap and TreeMap implement Map for key-value pairs. Choosing the right structure dramatically affects performance.",
+        "The Collections utility class offers static methods like sort(), shuffle(), and binarySearch(). With Java Generics, collections are type-safe, eliminating ClassCastException at runtime and making code more readable."
+      ],
+      highlights: [
+        "List: ArrayList (fast get) vs LinkedList (fast insert)",
+        "Set: HashSet (O(1) lookup) vs TreeSet (sorted)",
+        "Map: HashMap vs LinkedHashMap vs TreeMap",
+        "Queue and Deque for FIFO/LIFO scenarios",
+        "Iterators, for-each, and stream-based traversal"
+      ]
+    }
+  },
+  {
+    id: 5,
+    title: "Multithreading",
+    category: "Advanced",
+    keywords: ["multithreading", "threads", "concurrency", "parallel", "sync", "synchronization", "executor", "runnable"],
+    desc: "Unlock the full power of modern CPUs with concurrent Java programming.",
+    content: {
+      subtitle: "Concurrency & Parallelism",
+      paragraphs: [
+        "Multithreading allows a program to perform multiple tasks concurrently, making efficient use of modern multi-core processors. Java has built-in support via the Thread class and Runnable interface.",
+        "Thread lifecycle: New → Runnable → Running → Blocked/Waiting → Terminated. Synchronisation with the synchronized keyword prevents race conditions when threads share mutable state. The volatile keyword ensures visibility across threads.",
+        "The java.util.concurrent package provides higher-level abstractions: ExecutorService for thread pools, Future for async results, CountDownLatch and Semaphore for coordination, and ConcurrentHashMap for thread-safe collections."
+      ],
+      highlights: [
+        "Creating threads: extend Thread or implement Runnable",
+        "synchronized methods and blocks",
+        "wait(), notify(), notifyAll() for coordination",
+        "ExecutorService and thread pools",
+        "CompletableFuture for async pipelines (Java 8+)"
+      ]
+    }
+  },
+  {
+    id: 6,
+    title: "Streams & Lambda",
+    category: "Advanced",
+    keywords: ["streams", "lambda", "functional", "java8", "api", "optional", "method reference", "filter", "map"],
+    desc: "Write cleaner Java with functional programming, Stream API, and lambdas.",
+    content: {
+      subtitle: "Functional Java Programming",
+      paragraphs: [
+        "Introduced in Java 8, lambda expressions and the Stream API brought functional programming capabilities to Java. Lambdas are concise representations of anonymous functions, enabling cleaner, more expressive code.",
+        "The Stream API lets you process collections declaratively using pipelines of operations: filter(), map(), sorted(), collect(), reduce(). Streams can be sequential or parallel, the latter using ForkJoinPool for automatic parallelism.",
+        "Optional<T> elegantly handles the absence of a value, replacing null checks with expressive chaining. Method references (ClassName::method) further reduce boilerplate when a lambda simply delegates to an existing method."
+      ],
+      highlights: [
+        "Lambda syntax: (params) -> expression or block",
+        "Functional interfaces: Predicate, Function, Consumer, Supplier",
+        "Stream pipeline: source → intermediate ops → terminal op",
+        "Collectors: toList(), groupingBy(), joining()",
+        "Optional for null-safe programming"
+      ]
+    }
+  }
+];
+
+// ============================================================
+// NAVBAR: scroll effect + mobile menu toggle
+// ============================================================
+const navbar   = document.getElementById('navbar');
+const hamburger = document.getElementById('hamburger');
+const navLinks  = document.getElementById('navLinks');
+const mobileSearch = document.getElementById('mobileSearch');
+
+// Add scrolled class for shadow
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 30);
+  // Show/hide scroll-to-top button
+  scrollTopBtn.classList.toggle('visible', window.scrollY > 400);
+});
+
+// Hamburger toggles nav + mobile search
+hamburger.addEventListener('click', () => {
+  const isOpen = navLinks.classList.toggle('open');
+  hamburger.classList.toggle('open', isOpen);
+  mobileSearch.style.display = isOpen ? 'flex' : 'none';
+});
+
+// Close mobile nav when a link is clicked
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    hamburger.classList.remove('open');
+    mobileSearch.style.display = 'none';
+  });
+});
+
+// Active nav link on scroll (IntersectionObserver)
+const sections = document.querySelectorAll('section[id], main[id], footer[id]');
+const navLinkEls = document.querySelectorAll('.nav-link');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinkEls.forEach(l => l.classList.remove('active'));
+      const active = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { rootMargin: '-40% 0px -55% 0px' });
+
+sections.forEach(s => observer.observe(s));
+
+// ============================================================
+// SEARCH FUNCTIONALITY
+// ============================================================
+const searchInput     = document.getElementById('searchInput');
+const searchBtn       = document.getElementById('searchBtn');
+const mobileSearchInput = document.getElementById('mobileSearchInput');
+const mobileSearchBtn   = document.getElementById('mobileSearchBtn');
+const searchOverlay   = document.getElementById('searchOverlay');
+const searchResults   = document.getElementById('searchResults');
+const cardsGrid       = document.getElementById('cardsGrid');
+const noResults       = document.getElementById('noResults');
+const cards           = document.querySelectorAll('.article-card');
+
+/**
+ * Filter article cards in the main grid by query string.
+ * Shows/hides cards based on data-topic attribute match.
+ */
+function filterCards(query) {
+  const q = query.trim().toLowerCase();
+  let visible = 0;
+
+  cards.forEach(card => {
+    const topic = card.getAttribute('data-topic') || '';
+    const title = card.querySelector('.card-title')?.textContent.toLowerCase() || '';
+    const desc  = card.querySelector('.card-desc')?.textContent.toLowerCase() || '';
+    const match = !q || topic.includes(q) || title.includes(q) || desc.includes(q);
+
+    card.style.display = match ? '' : 'none';
+    if (match) visible++;
+  });
+
+  noResults.style.display = visible === 0 ? 'flex' : 'none';
+}
+
+/**
+ * Show dropdown search results above the articles section.
+ */
+function showSearchDropdown(query) {
+  const q = query.trim().toLowerCase();
+  if (!q) { searchOverlay.classList.remove('active'); return; }
+
+  const matches = articles.filter(a =>
+    a.title.toLowerCase().includes(q) ||
+    a.keywords.some(k => k.includes(q)) ||
+    a.desc.toLowerCase().includes(q)
+  );
+
+  if (matches.length === 0) {
+    searchResults.innerHTML = `<div class="search-no-result">No articles found for "<strong>${query}</strong>"</div>`;
+  } else {
+    searchResults.innerHTML = matches.map(a => `
+      <div class="search-result-item" onclick="openArticle('${a.title}')">
+        <i class="fas fa-file-alt"></i>
+        <div>
+          <div class="search-result-title">${a.title}</div>
+          <div class="search-result-desc">${a.desc}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+  searchOverlay.classList.add('active');
+}
+
+// Desktop search
+searchInput.addEventListener('input', (e) => {
+  filterCards(e.target.value);
+  showSearchDropdown(e.target.value);
+});
+searchBtn.addEventListener('click', () => {
+  filterCards(searchInput.value);
+  showSearchDropdown(searchInput.value);
+});
+searchInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    searchOverlay.classList.remove('active');
+    searchInput.value = '';
+    filterCards('');
+  }
+});
+
+// Mobile search (mirrors desktop)
+mobileSearchInput.addEventListener('input', (e) => {
+  filterCards(e.target.value);
+  showSearchDropdown(e.target.value);
+});
+mobileSearchBtn.addEventListener('click', () => {
+  filterCards(mobileSearchInput.value);
+  showSearchDropdown(mobileSearchInput.value);
+});
+
+// Close search overlay when clicking outside
+document.addEventListener('click', (e) => {
+  const inSearch = e.target.closest('.nav-search') ||
+                   e.target.closest('.mobile-search') ||
+                   e.target.closest('.search-overlay');
+  if (!inSearch) searchOverlay.classList.remove('active');
+});
+
+// ============================================================
+// ARTICLE MODAL
+// ============================================================
+const modalOverlay = document.getElementById('modalOverlay');
+const modalContent = document.getElementById('modalContent');
+const modalClose   = document.getElementById('modalClose');
+
+/**
+ * Opens the article modal for the given title.
+ * Finds the article data and renders it.
+ */
+window.openArticle = function(title) {
+  const art = articles.find(a => a.title === title);
+  if (!art) return;
+
+  const { content: c, category } = art;
+
+  modalContent.innerHTML = `
+    <span class="modal-accent">${category} · JavaHub Article</span>
+    <h2>${art.title}</h2>
+    <h3 style="color:var(--accent);font-family:var(--font-display);font-size:1rem;font-weight:600;margin-bottom:16px;">${c.subtitle}</h3>
+    ${c.paragraphs.map(p => `<p>${p}</p>`).join('')}
+    <h4 style="color:var(--text-primary);font-family:var(--font-display);margin:20px 0 10px;">Key Highlights</h4>
+    <ul>${c.highlights.map(h => `<li>${h}</li>`).join('')}</ul>
+    <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--border);">
+      <p style="font-size:0.82rem;color:var(--text-muted);">Continue exploring more articles in our collection ↓</p>
+    </div>
+  `;
+
+  // Close dropdown if open
+  searchOverlay.classList.remove('active');
+
+  modalOverlay.classList.add('active');
+  document.body.style.overflow = 'hidden';
+};
+
+// Close modal
+function closeModal() {
+  modalOverlay.classList.remove('active');
+  document.body.style.overflow = '';
+}
+modalClose.addEventListener('click', closeModal);
+modalOverlay.addEventListener('click', (e) => {
+  if (e.target === modalOverlay) closeModal();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModal();
+});
+
+// ============================================================
+// NEWSLETTER SUBSCRIBE
+// ============================================================
+const emailInput   = document.getElementById('emailInput');
+const subscribeBtn = document.getElementById('subscribeBtn');
+const subscribeMsg = document.getElementById('subscribeMsg');
+
+subscribeBtn.addEventListener('click', () => {
+  const val = emailInput.value.trim();
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!val) {
+    subscribeMsg.textContent = 'Please enter your email address.';
+    subscribeMsg.className = 'subscribe-msg error';
+    return;
+  }
+  if (!emailRegex.test(val)) {
+    subscribeMsg.textContent = 'Please enter a valid email address.';
+    subscribeMsg.className = 'subscribe-msg error';
+    return;
+  }
+
+  // Simulate async subscription
+  subscribeBtn.textContent = 'Subscribing…';
+  subscribeBtn.disabled = true;
+
+  setTimeout(() => {
+    subscribeMsg.textContent = '🎉 You\'re subscribed! Welcome to JavaHub.';
+    subscribeMsg.className = 'subscribe-msg success';
+    emailInput.value = '';
+    subscribeBtn.textContent = 'Subscribe';
+    subscribeBtn.disabled = false;
+
+    // Clear message after 5s
+    setTimeout(() => { subscribeMsg.textContent = ''; }, 5000);
+  }, 800);
+});
+
+// Also trigger on Enter key
+emailInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') subscribeBtn.click();
+});
+
+// ============================================================
+// SCROLL TO TOP
+// ============================================================
+const scrollTopBtn = document.getElementById('scrollTop');
+scrollTopBtn.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// ============================================================
+// CARD ENTRANCE ANIMATION (IntersectionObserver)
+// ============================================================
+const cardObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      // Stagger each card's appearance
+      entry.target.style.opacity = '0';
+      entry.target.style.transform = 'translateY(30px)';
+      entry.target.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+
+      setTimeout(() => {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'none';
+      }, entry.target.dataset.delay || 0);
+
+      cardObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+// Assign staggered delays and observe
+document.querySelectorAll('.article-card').forEach((card, i) => {
+  card.dataset.delay = i * 80;
+  cardObserver.observe(card);
+});
+
+// ============================================================
+// SMOOTH SCROLL for all anchor links
+// ============================================================
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', (e) => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      const offset = target.getBoundingClientRect().top + window.scrollY - 80;
+      window.scrollTo({ top: offset, behavior: 'smooth' });
+    }
+  });
+});
+
+// ============================================================
+// SIDEBAR category / topic links → filter cards
+// ============================================================
+document.querySelectorAll('.category-link').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const cat = link.querySelector('span:first-child')?.textContent.toLowerCase() || '';
+    // Map category names to search terms
+    const map = {
+      'core java': 'intro',
+      'oop design': 'oop',
+      'data structures': 'collections',
+      'algorithms': 'algorithm',
+      'spring & frameworks': 'spring',
+      'interview prep': 'interview'
+    };
+    const term = map[cat] || cat;
+    searchInput.value = term;
+    filterCards(term);
+    document.getElementById('articles').scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+document.querySelectorAll('.topic-tag').forEach(tag => {
+  tag.addEventListener('click', (e) => {
+    e.preventDefault();
+    const term = tag.textContent.toLowerCase();
+    searchInput.value = term;
+    filterCards(term);
+    showSearchDropdown(term);
+    document.getElementById('articles').scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+// ============================================================
+// "Read More" / hero CTA smooth scroll (already via CSS)
+// — also add a small ripple effect to primary buttons
+// ============================================================
+document.querySelectorAll('.btn-primary, .btn-read').forEach(btn => {
+  btn.addEventListener('click', function(e) {
+    // Create ripple
+    const ripple = document.createElement('span');
+    const rect   = this.getBoundingClientRect();
+    ripple.style.cssText = `
+      position:absolute;
+      border-radius:50%;
+      background:rgba(255,255,255,0.3);
+      transform:scale(0);
+      animation:rippleAnim 0.5s linear;
+      width:${Math.max(rect.width, rect.height)}px;
+      height:${Math.max(rect.width, rect.height)}px;
+      left:${e.clientX - rect.left - rect.width/2}px;
+      top:${e.clientY - rect.top  - rect.height/2}px;
+      pointer-events:none;
+    `;
+    this.style.position = 'relative';
+    this.style.overflow = 'hidden';
+    this.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 500);
+  });
+});
+
+// Inject ripple keyframes dynamically
+const style = document.createElement('style');
+style.textContent = `@keyframes rippleAnim { to { transform:scale(2.5); opacity:0; } }`;
+document.head.appendChild(style);
+
+// ============================================================
+// DOMContentLoaded: set initial states
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  // Make all cards visible by default (animation handles reveal)
+  cards.forEach(c => { c.style.opacity = '0'; });
+});
+
+console.log('%c JavaHub 🚀 ', 'background:#f0a500;color:#0d0e14;font-weight:bold;font-size:14px;padding:6px 12px;border-radius:4px;');
+console.log('%c Learn Java Programming — One Article at a Time ', 'color:#f0a500;font-size:11px;');
+
+</script>
+</body>
+</html>
